@@ -4,17 +4,18 @@ const initialData = {
   author: '',
   title: '',
   description: '',
-  stato: "private",
+  stato: "pubblic",
 };
 
-const API_URL = '';
+const API_URL = 'https://67c5b4f3351c081993fb1ab6.mockapi.io/api/posts';
 
 function App() {
   const [formData, setFormData] = useState(initialData);
 
+  /* Handler Two-way data binding */
   const changeHandler = (event) => {
     const target = event.target;
-    const {name, type, value, checked} = target;
+    const { name, type, value, checked } = target;
 
     const valueToUpdate = type === 'checkbox' ? checked : value;
 
@@ -25,10 +26,24 @@ function App() {
 
     setFormData(newFormData);
   };
+  /* Submit Handler */
+  const submitHandler = (event) => {
+    event.preventDefault();
+    fetch(API_URL, {
+      method: 'POST',
+      body: JSON.stringify(formData),
+    })
+      .then((response) => {
+        return response.json();
+      })
+      .then((json) => {
+        console.log(json);
+      });
+  };
 
   return (
     <>
-      <form className='m-5'>
+      <form onSubmit={submitHandler} className='m-5'>
         {/* Input text (author/title/description) */}
         <div>
           <label htmlFor='author'>
@@ -53,7 +68,7 @@ function App() {
             className='form-control'
             type='text'
             id='titolo'
-            name='titolo'
+            name='title'
             value={formData.title}
             onChange={changeHandler}
             placeholder='Inserisci il titolo del post...'
@@ -75,7 +90,7 @@ function App() {
           />
         </div>
 
-      {/* Input radio (private/pubblic) */}
+        {/* Input radio (private/pubblic) */}
         <div>
           <p>Stato:</p>
           <div>
